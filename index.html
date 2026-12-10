@@ -35,11 +35,10 @@
     </style>
     <script>
         let lista
-        sorszam = 0
+        let sorszam = 0
         async function kezd() {
             let i = await fetch("https://barsonyj.github.io/json/kisallat/adat.json")
             lista = await i.json()   
-            console.log(lista)
             betolt()
         }
         async function betolt() {
@@ -58,6 +57,7 @@
                 betolt()
             }
         }
+        console.log(lista)
     </script>
 </head>
 <body onload="kezd()">
