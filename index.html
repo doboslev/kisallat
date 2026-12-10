@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiasállat</title>
+    <style>
+        body{
+            background-color: mediumspringgreen;
+        }
+        #terulet{
+            width: 550px;
+            margin: 0px auto;
+        }
+        #folso{
+            display: flex;
+        }
+        #allatkep{
+            width: 300px; height: 200px;
+            border: 1px solid black; border-radius: 10px;
+            box-shadow: 2px 2px 5px black;
+
+        }
+        .nyil:hover{
+            opacity: 0.9;
+            cursor: pointer;
+        }
+        #szoveg{
+            width: 500px;
+            background-color: white;
+            border: 1px solid black; border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0px;
+        }
+    </style>
+    <script>
+        let lista
+        sorszam = 0
+        async function kezd() {
+            let i = await fetch("https://barsonyj.github.io/json/kisallat/adat.json")
+            lista = await i.json()   
+            console.log(lista)
+            betolt()
+        }
+        async function betolt() {
+            document.getElementById("allatkep").src = lista[sorszam].kep
+            document.getElementById("szoveg").innerText = lista[sorszam].leiras
+        }
+        async function kovetkezo() {
+            if (sorszam < lista.length-1) {
+                sorszam++
+                betolt()
+            }
+        }
+        async function elozo() {
+            if (sorszam > 0) {
+                sorszam--
+                betolt()
+            }
+        }
+    </script>
+</head>
+<body onload="kezd()">
+    <div id="terulet">
+        <div id="folso">
+            <img id="allatkep" src="">
+            <div>
+                <img class="nyil" src="./kovetkezo.png" onclick="kovetkezo()">
+                <br>
+                <img class="nyil" src="./elozo.png" onclick="elozo()">
+            </div>
+        </div>
+        <div id="szoveg">
+
+    </div>
+    </div>
+</body>
+</html>
